@@ -1,0 +1,343 @@
+@charset "UTF-8";
+
+
+/* ========== Brand Palette from your images ========== */
+:root{
+  --wall-teal:#0f5a60;       /* wall color */
+  --wall-teal-dark:#0c474b;  /* darker teal */
+  --tan-leather:#c77b3a;     /* sofa color */
+  --soft-cream:#f7f9fb;      /* light neutral */
+  --ink:#1a2b2c;             /* dark text */
+  --danger:#d9534f;
+  --glass:rgba(255,255,255,.18);
+  --glass-strong:rgba(255,255,255,.26);
+}
+
+/* ========== Base layout & backgrounds ========== */
+html, body { height:100%; }
+
+body{
+  margin:0;
+  font-family:"Segoe UI", Roboto, Arial, sans-serif;
+  color:#fff;
+}
+
+/* Login pages use loginimage.jpg */
+body.login-page{
+  background:url("loginimage.jpg") center/cover no-repeat fixed;
+  background-attachment:scroll; /* mobile fallback */
+}
+
+/* Resident / dashboard / complaint pages use bgimage.jpg */
+body.resident-page,
+body.admin-page{
+  background:url("bgimage.jpg") center/cover no-repeat fixed;
+  background-attachment:scroll;
+}
+
+/* Light overlay over background so it doesn’t dominate */
+body.resident-page::before,
+body.admin-page::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,0.25);  /* light, not too dark */
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+  z-index:-1;
+}
+
+/* Overlay for readability over images */
+.overlay{
+  min-height:100%;
+  width:100%;
+  display:flex;
+  flex-direction:column;     /* stack children vertically */
+  justify-content:flex-start;
+  align-items:center;
+  padding:48px 20px;
+  background:
+    radial-gradient(1200px 800px at 70% 10%, rgba(0,0,0,.04), rgba(0,0,0,.20)),
+    linear-gradient(to bottom, rgba(0,0,0,.08), rgba(0,0,0,.22));
+}
+
+/* Dashboard overlay: content starts near top instead of very center */
+.overlay-dashboard{
+  padding-top:32px;
+}
+
+/* ========== Generic glass card (used everywhere) ========== */
+.card,
+.form-container,
+.panel,
+.container{
+  width:100%;
+  max-width:520px;
+  background:rgba(255,255,255,0.35);  /* lighter card */
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-radius:18px;
+  box-shadow:0 12px 26px rgba(0,0,0,.25);
+  padding:30px 28px;
+  color:#fff;
+  animation:fadeIn .5s ease-out;
+}
+
+/* Wider card for dashboard & tables */
+.card-wide{
+  max-width:1100px;
+}
+
+/* ========== Headings & text ========== */
+h1, h2, .page-title{
+  margin:0 0 18px;
+  text-align:center;
+  font-weight:700;
+  letter-spacing:.5px;
+  color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+
+.page-subtitle{
+  margin-top:-4px;
+  margin-bottom:18px;
+  text-align:center;
+  font-size:14px;
+  color:#e3eced;
+}
+
+label{
+  display:block;
+  font-weight:600;
+  margin:12px 0 6px;
+  color:#fff;
+}
+
+/* ========== Inputs & selects ========== */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+select{
+  width:100%;
+  padding:11px 12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.55);
+  background:rgba(255,255,255,.92);
+  color:var(--ink);
+  font-size:15px;
+  transition:box-shadow .25s, border-color .25s, transform .05s;
+}
+
+input::placeholder,
+textarea::placeholder{
+  color:#6f7b7c;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+textarea:focus,
+select:focus{
+  outline:none;
+  border-color:var(--wall-teal);
+  box-shadow:0 0 0 4px rgba(15,90,96,.20);
+}
+
+/* ========== Role radio buttons (login) ========== */
+.roles{
+  display:flex;
+  gap:16px;
+  margin:8px 0 6px;
+  flex-wrap:wrap;
+}
+.roles label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:var(--glass-strong);
+  padding:8px 12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.25);
+  cursor:pointer;
+}
+.roles input[type="radio"]{
+  accent-color:var(--wall-teal);
+}
+
+/* ========== Primary buttons ========== */
+.btn,
+input[type="submit"]{
+  width:100%;
+  margin-top:14px;
+  padding:12px 14px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+  letter-spacing:.3px;
+  color:#fff;
+  background:linear-gradient(90deg, var(--wall-teal), #17808a);
+  box-shadow:0 8px 18px rgba(0,0,0,.35);
+  transition:transform .15s, box-shadow .2s, background .2s;
+}
+
+.btn:hover,
+input[type="submit"]:hover{
+  background:linear-gradient(90deg, #17808a, var(--wall-teal-dark));
+  transform:translateY(-2px);
+  box-shadow:0 12px 24px rgba(0,0,0,.42);
+}
+
+/* Secondary / neutral buttons (e.g. Logout) */
+.btn-secondary{
+  background:linear-gradient(90deg, var(--tan-leather), #e89a57);
+  color:#222;
+}
+.btn-secondary:hover{
+  background:linear-gradient(90deg, #e89a57, var(--tan-leather));
+}
+
+/* ========== Links & small text ========== */
+a{
+  color:#ffd37a; /* warm accent from lamp/wood tones */
+  text-decoration:none;
+  font-weight:600;
+}
+a:hover{ text-decoration:underline; }
+
+.signup-text{
+  text-align:center;
+  margin-top:14px;
+  color:#eef6f6;
+}
+
+.footer-note{
+  text-align:center;
+  color:#dfe7e8;
+  font-size:12px;
+  margin-top:10px;
+}
+
+/* ========== Dashboard tiles (Resident.jsp) ========== */
+.dashboard-header{
+  margin-bottom:20px;
+}
+
+/* VERTICAL tiles – one by one */
+.dashboard-actions{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  width:100%;
+  max-width:600px;
+  margin:0 auto;
+}
+
+.tile{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  padding:14px 16px;
+  border-radius:14px;
+  background:var(--glass-strong);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+  color:#fff;
+  text-decoration:none;
+  transition:transform .15s, box-shadow .2s, background .2s;
+}
+
+.tile-title{
+  font-weight:700;
+  margin-bottom:4px;
+}
+.tile-desc{
+  font-size:13px;
+  color:#e4ecee;
+}
+
+.tile-add   { border-left:4px solid var(--tan-leather); }
+.tile-view  { border-left:4px solid var(--wall-teal); }
+.tile-logout{ border-left:4px solid #ff7675; }
+
+.tile:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+  background:rgba(255,255,255,.20);
+}
+
+/* ========== Table (ViewYourComplaint.jsp & admin) ========== */
+.table-wrap{
+  width:100%;
+  max-width:1100px;
+  margin:24px auto;
+  background:var(--glass-strong);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-radius:16px;
+  box-shadow:0 14px 32px rgba(0,0,0,.35);
+  overflow:hidden;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  color:#fff;
+}
+th{
+  background:linear-gradient(90deg, var(--wall-teal-dark), var(--wall-teal));
+  color:#fff;
+  text-align:center;
+  padding:14px 10px;
+  font-weight:700;
+  letter-spacing:.3px;
+}
+td{
+  text-align:center;
+  padding:12px 10px;
+  border-bottom:1px solid rgba(255,255,255,.14);
+}
+tr:nth-child(even){ background:rgba(255,255,255,.06); }
+tr:hover{ background:rgba(255,255,255,.12); }
+
+/* Update / Delete links in table */
+.table-action{
+  display:inline-block;
+  padding:7px 13px;
+  border-radius:8px;
+  font-weight:700;
+  text-decoration:none;
+  color:#fff;
+  box-shadow:0 4px 12px rgba(0,0,0,.35);
+  transition:transform .15s, box-shadow .2s;
+}
+.table-action:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(0,0,0,.45);
+}
+.table-action.update{
+  background:linear-gradient(90deg, var(--wall-teal), #17808a);
+}
+.table-action.delete{
+  background:linear-gradient(90deg, #e24a46, var(--danger));
+}
+
+/* ========== Animations & responsive ========== */
+@keyframes fadeIn{
+  from{ opacity:0; transform:translateY(10px); }
+  to  { opacity:1; transform:translateY(0); }
+}
+
+@media (max-width:720px){
+  .card,
+  .form-container,
+  .panel,
+  .container{
+    max-width:92%;
+    padding:22px 18px;
+  }
+  .table-wrap{ max-width:95%; }
+  th, td{ font-size:13px; }
+}
